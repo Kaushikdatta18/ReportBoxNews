@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Report Box - বাংলাদেশ ও বিশ্বের সর্বশেষ সংবাদ।">
+  <meta name="theme-color" content="#10243a">
+  <title>Report Box - সর্বশেষ সংবাদ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">
+        REPORT<span>BOX</span>
+      </a>
+
+      <div class="header-actions">
+        <span id="today"></span>
+        <a href="/admin.html" class="admin-link">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="category-nav">
+    <div class="container" id="navCategories">
+      <a href="/">প্রচ্ছদ</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Header Advertisement -->
+    <div class="ad-slot" data-placement="header_banner"></div>
+
+    <!-- Breaking News -->
+    <section class="breaking-news">
+      <strong>ব্রেকিং নিউজ</strong>
+      <div id="breakingTicker">
+        সর্বশেষ সংবাদ পেতে Report Box-এর সঙ্গে থাকুন।
+      </div>
+    </section>
+
+    <!-- Advertisement -->
+    <div class="ad-slot" data-placement="below_ticker"></div>
+
+    <!-- Featured News -->
+    <section class="section">
+      <div class="section-heading">
+        <h1>আজকের প্রধান সংবাদ</h1>
+      </div>
+
+      <div id="featuredNews" class="featured-news">
+        <p>সংবাদ লোড হচ্ছে...</p>
+      </div>
+    </section>
+
+    <!-- Latest News -->
+    <section class="section">
+      <div class="section-heading">
+        <h2>সর্বশেষ সংবাদ</h2>
+
+        <form id="searchForm">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="সংবাদ খুঁজুন..."
+          >
+          <button type="submit">খুঁজুন</button>
+        </form>
+      </div>
+
+      <div class="content-layout">
+        <div>
+          <div id="newsGrid" class="news-grid"></div>
+          <p id="emptyMessage" hidden>কোনো সংবাদ পাওয়া যায়নি।</p>
+        </div>
+
+        <aside>
+          <div class="sidebar-box">
+            <h3>সংবাদ বিভাগ</h3>
+            <div id="sidebarCategories"></div>
+          </div>
+
+          <div class="ad-slot" data-placement="sidebar_rectangle"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Advertisement between content -->
+    <div class="ad-slot" data-placement="between_news"></div>
+
+  </main>
+
+  <div class="ad-slot" data-placement="footer"></div>
+  <div class="ad-slot" data-placement="mobile_sticky"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>REPORT BOX</strong>
+      <p>সত্য ও নির্ভরযোগ্য সংবাদ</p>
+      <p>© <span id="year"></span> Report Box. সর্বস্বত্ব সংরক্ষিত।</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/assets/js/ads.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>
