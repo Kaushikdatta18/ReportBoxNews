@@ -1,0 +1,21 @@
+INSERT INTO categories (name)
+SELECT category_name
+FROM (
+    VALUES
+        ('Bangladesh'),
+        ('International'),
+        ('Politics'),
+        ('Economy'),
+        ('Technology'),
+        ('Crypto'),
+        ('Business'),
+        ('Sports'),
+        ('Entertainment'),
+        ('Education'),
+        ('Health')
+) AS category_list(category_name)
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM categories
+    WHERE LOWER(categories.name) = LOWER(category_name)
+);
