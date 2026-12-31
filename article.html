@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="Report Box - বিস্তারিত সংবাদ পড়ুন।">
+
+  <title>সংবাদের বিস্তারিত | Report Box</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">
+        REPORT<span>BOX</span>
+      </a>
+
+      <a href="/" class="admin-link">প্রচ্ছদে ফিরুন</a>
+    </div>
+  </header>
+
+  <nav class="category-nav">
+    <div class="container" id="navCategories">
+      <a href="/">প্রচ্ছদ</a>
+    </div>
+  </nav>
+
+  <main class="container article-page">
+
+    <!-- Header Advertisement -->
+    <div class="ad-slot" data-placement="header_banner"></div>
+
+    <div class="article-layout">
+
+      <article class="article-main">
+
+        <div id="articleContent">
+          <p>সংবাদ লোড হচ্ছে...</p>
+        </div>
+
+        <!-- In Article Advertisement -->
+        <div class="ad-slot" data-placement="in_article"></div>
+
+        <div id="articleButtons" class="article-buttons"></div>
+
+        <!-- Article End Advertisement -->
+        <div class="ad-slot" data-placement="article_end"></div>
+
+        <div class="article-share">
+          <h3>সংবাদটি শেয়ার করুন</h3>
+          <button id="shareButton" type="button">শেয়ার</button>
+        </div>
+
+      </article>
+
+      <aside class="article-sidebar">
+
+        <div class="sidebar-box">
+          <h3>সর্বশেষ সংবাদ</h3>
+          <div id="relatedNews"></div>
+        </div>
+
+        <div class="ad-slot" data-placement="sidebar_rectangle"></div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>REPORT BOX</strong>
+      <p>সত্য ও নির্ভরযোগ্য সংবাদ</p>
+      <p>© <span id="year"></span> Report Box. সর্বস্বত্ব সংরক্ষিত।</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/assets/js/ads.js"></script>
+  <script src="/assets/js/article.js"></script>
+
+</body>
+</html>
