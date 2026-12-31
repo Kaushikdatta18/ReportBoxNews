@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Report Box — সর্বশেষ খবর, বাংলাদেশ ও বিশ্বের সংবাদ।">
+  <title>Report Box | সর্বশেষ সংবাদ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap topinner"><a class="brand" href="/">REPORT<span>BOX</span></a><div class="topright"><span id="today"></span><a class="admin-link" href="/admin.html">অ্যাডমিন</a></div></div></header>
+<nav class="nav"><div class="wrap navinner" id="navcats"><a href="/">প্রচ্ছদ</a></div></nav>
+<main class="wrap">
+  <div class="ticker"><b>ব্রেকিং নিউজ</b><div id="tickerText">সর্বশেষ সংবাদ পেতে Report Box-এর সঙ্গে থাকুন।</div></div>
+  <section class="sectionhead"><h1>আজকের প্রধান সংবাদ</h1><span>সত্য ও নির্ভরযোগ্য সংবাদ</span></section>
+  <section id="featured" class="featured"><div class="loading">সংবাদ লোড হচ্ছে...</div></section>
+  <section class="sectionhead"><h2>সর্বশেষ সংবাদ</h2><form id="searchForm"><input id="searchInput" placeholder="খবর খুঁজুন..." aria-label="খবর খুঁজুন"><button>খুঁজুন</button></form></section>
+  <div class="layout"><section><div id="newsGrid" class="news-grid"></div><p id="empty" class="empty" hidden>কোনো সংবাদ পাওয়া যায়নি।</p></section><aside><div class="sidebox"><h3>জনপ্রিয় বিভাগ</h3><div id="sidecats"></div></div><div class="adbox">বিজ্ঞাপনের স্থান<br><small>AdSense / Advertisement</small></div></aside></div>
+</main>
+<footer><div class="wrap foot"><strong>REPORT BOX</strong><span>© <span id="year"></span> Report Box. সর্বস্বত্ব সংরক্ষিত।</span><span>যোগাযোগ · গোপনীয়তা নীতি · আমাদের সম্পর্কে</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script><script src="/app.js"></script>
+</body></html>
