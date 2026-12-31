@@ -1,1 +1,4 @@
+User-agent: *
+Allow: /
+
 Sitemap: https://reportboxnews.netlify.app/sitemap.xml
