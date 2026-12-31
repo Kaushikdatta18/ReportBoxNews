@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+
+  <title>Admin Dashboard | Report Box</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body class="admin-page">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">
+        REPORT<span>BOX</span>
+      </a>
+
+      <a href="/" class="admin-link">ওয়েবসাইট দেখুন</a>
+    </div>
+  </header>
+
+  <main class="container admin-container">
+
+    <section id="loginSection" class="admin-card">
+      <h1>Admin Login</h1>
+      <p>ড্যাশবোর্ডে প্রবেশ করতে লগইন করুন।</p>
+
+      <form id="loginForm">
+        <label for="email">ইমেইল</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Admin email"
+          required
+        >
+
+        <label for="password">পাসওয়ার্ড</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          required
+        >
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p id="loginMessage" role="status"></p>
+    </section>
+
+    <section id="dashboardSection" hidden>
+
+      <div class="admin-heading">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Report Box News Management</p>
+        </div>
+
+        <button id="logoutButton" type="button">Logout</button>
+      </div>
+
+      <div class="admin-stats">
+        <div class="admin-stat">
+          <span>মোট সংবাদ</span>
+          <strong id="totalNews">0</strong>
+        </div>
+
+        <div class="admin-stat">
+          <span>প্রকাশিত সংবাদ</span>
+          <strong id="publishedNews">0</strong>
+        </div>
+
+        <div class="admin-stat">
+          <span>খসড়া সংবাদ</span>
+          <strong id="draftNews">0</strong>
+        </div>
+      </div>
+
+      <section class="admin-card">
+        <h2 id="formTitle">নতুন সংবাদ প্রকাশ করুন</h2>
+
+        <form id="newsForm">
+
+          <input type="hidden" id="newsId">
+
+          <label for="newsTitle">সংবাদের শিরোনাম</label>
+          <input id="newsTitle" type="text" required>
+
+          <label for="newsExcerpt">সংক্ষিপ্ত বিবরণ</label>
+          <textarea id="newsExcerpt" rows="3"></textarea>
+
+          <label for="newsContent">সংবাদের বিস্তারিত</label>
+          <textarea id="newsContent" rows="10" required></textarea>
+
+          <label for="newsImage">ছবির URL</label>
+          <input id="newsImage" type="url" placeholder="https://example.com/image.jpg">
+
+          <label for="newsCategory">বিভাগ</label>
+          <select id="newsCategory" required>
+            <option value="">বিভাগ নির্বাচন করুন</option>
+          </select>
+
+          <label for="newsAuthor">লেখকের নাম</label>
+          <input id="newsAuthor" type="text" value="Report Box">
+
+          <label class="checkbox-label">
+            <input id="isBreaking" type="checkbox">
+            ব্রেকিং নিউজ
+          </label>
+
+          <label class="checkbox-label">
+            <input id="isPublished" type="checkbox" checked>
+            প্রকাশ করুন
+          </label>
+
+          <div class="admin-form-actions">
+            <button type="submit" id="saveNewsButton">সংবাদ সংরক্ষণ</button>
+            <button type="button" id="resetNewsButton">নতুন ফর্ম</button>
+          </div>
+
+          <p id="newsMessage" role="status"></p>
+
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2>সংবাদ তালিকা</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>শিরোনাম</th>
+                <th>বিভাগ</th>
+                <th>অবস্থা</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+
+            <tbody id="adminNewsList">
+              <tr>
+                <td colspan="4">সংবাদ লোড হচ্ছে...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/config.js"></script>
+  <script src="/assets/js/admin.js"></script>
+
+</body>
+</html>
