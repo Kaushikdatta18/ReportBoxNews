@@ -1,0 +1,259 @@
+(() => {
+  "use strict";
+
+  const supabaseClient = window.supabase.createClient(
+    window.SUPABASE_URL,
+    window.SUPABASE_ANON_KEY
+  );
+
+  const $ = (id) => document.getElementById(id);
+
+  let currentUser = null;
+
+  const escapeHTML = (value = "") =>
+    String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+
+  function showMessage(id, message, success = false) {
+    const element = $(id);
+    if (!element) return;
+
+    element.textContent = message;
+    element.style.color = success ? "green" : "red";
+  }
+
+  async function checkAdmin() {
+    const { data: authData } = await supabaseClient.auth.getUser();
+    currentUser = authData.user;
+
+    if (!currentUser) {
+      showLogin();
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from("admins")
+      .select("user_id")
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+
+    if (error || !data) {
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      showLogin();
+      showMessage("loginMessage", "এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই।");
+      return;
+    }
+
+    showDashboard();
+    await loadCategories();
+    await loadAdminNews();
+  }
+
+  function showLogin() {
+    $("loginSection").hidden = false;
+    $("dashboardSection").hidden = true;
+  }
+
+  function showDashboard() {
+    $("loginSection").hidden = true;
+    $("dashboardSection").hidden = false;
+  }
+
+  async function login(event) {
+    event.preventDefault();
+
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      showMessage("loginMessage", error.message);
+      return;
+    }
+
+    showMessage("loginMessage", "লগইন সফল হয়েছে।", true);
+    await checkAdmin();
+  }
+
+  async function logout() {
+    await supabaseClient.auth.signOut();
+    currentUser = null;
+    showLogin();
+  }
+
+  async function loadCategories() {
+    const { data, error } = await supabaseClient
+      .from("categories")
+      .select("id,name")
+      .order("name");
+
+    if (error) {
+      showMessage("newsMessage", "বিভাগ লোড করা যায়নি।");
+      return;
+    }
+
+    $("newsCategory").innerHTML =
+      '<option value="">বিভাগ নির্বাচন করুন</option>' +
+      (data || []).map((category) => `
+        <option value="${escapeHTML(category.id)}">
+          ${escapeHTML(category.name)}
+        </option>
+      `).join("");
+  }
+
+  async function loadAdminNews() {
+    const { data, error } = await supabaseClient
+      .from("news")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      showMessage("newsMessage", "সংবাদ লোড করা যায়নি।");
+      return;
+    }
+
+    const news = data || [];
+
+    $("totalNews").textContent = news.length;
+    $("publishedNews").textContent =
+      news.filter((item) => item.is_published).length;
+    $("draftNews").textContent =
+      news.filter((item) => !item.is_published).length;
+
+    $("adminNewsList").innerHTML = news.length
+      ? news.map((item) => `
+          <tr>
+            <td>${escapeHTML(item.title)}</td>
+            <td>${escapeHTML(item.category_name || "-")}</td>
+            <td>${item.is_published ? "প্রকাশিত" : "খসড়া"}</td>
+            <td>
+              <button type="button" data-edit="${escapeHTML(item.id)}">
+                Edit
+              </button>
+              <button type="button" data-delete="${escapeHTML(item.id)}">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `).join("")
+      : '<tr><td colspan="4">কোনো সংবাদ নেই।</td></tr>';
+
+    $("adminNewsList").querySelectorAll("[data-edit]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = news.find((n) => String(n.id) === button.dataset.edit);
+        if (item) fillForm(item);
+      });
+    });
+
+    $("adminNewsList").querySelectorAll("[data-delete]").forEach((button) => {
+      button.addEventListener("click", () => {
+        deleteNews(button.dataset.delete);
+      });
+    });
+  }
+
+  function fillForm(news) {
+    $("newsId").value = news.id;
+    $("newsTitle").value = news.title || "";
+    $("newsExcerpt").value = news.excerpt || "";
+    $("newsContent").value = news.content || "";
+    $("newsImage").value = news.image_url || "";
+    $("newsCategory").value = news.category_id || "";
+    $("newsAuthor").value = news.author || "Report Box";
+    $("isBreaking").checked = !!news.is_breaking;
+    $("isPublished").checked = !!news.is_published;
+    $("formTitle").textContent = "সংবাদ সম্পাদনা করুন";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function saveNews(event) {
+    event.preventDefault();
+
+    if (!currentUser) {
+      showMessage("newsMessage", "প্রথমে লগইন করুন।");
+      return;
+    }
+
+    const payload = {
+      title: $("newsTitle").value.trim(),
+      excerpt: $("newsExcerpt").value.trim(),
+      content: $("newsContent").value.trim(),
+      image_url: $("newsImage").value.trim() || null,
+      category_id: $("newsCategory").value,
+      author: $("newsAuthor").value.trim() || "Report Box",
+      is_breaking: $("isBreaking").checked,
+      is_published: $("isPublished").checked,
+      updated_at: new Date().toISOString()
+    };
+
+    if (!payload.title || !payload.content || !payload.category_id) {
+      showMessage("newsMessage", "শিরোনাম, বিস্তারিত ও বিভাগ পূরণ করুন।");
+      return;
+    }
+
+    const id = $("newsId").value;
+    let result;
+
+    if (id) {
+      result = await supabaseClient
+        .from("news")
+        .update(payload)
+        .eq("id", id);
+    } else {
+      result = await supabaseClient
+        .from("news")
+        .insert(payload);
+    }
+
+    if (result.error) {
+      showMessage("newsMessage", result.error.message);
+      return;
+    }
+
+    showMessage("newsMessage", "সংবাদ সংরক্ষণ হয়েছে।", true);
+    resetForm();
+    await loadAdminNews();
+  }
+
+  async function deleteNews(id) {
+    if (!confirm("এই সংবাদটি ডিলিট করতে চান?")) return;
+
+    const { error } = await supabaseClient
+      .from("news")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      showMessage("newsMessage", error.message);
+      return;
+    }
+
+    await loadAdminNews();
+  }
+
+  function resetForm() {
+    $("newsForm").reset();
+    $("newsId").value = "";
+    $("formTitle").textContent = "নতুন সংবাদ প্রকাশ করুন";
+    $("newsAuthor").value = "Report Box";
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    $("loginForm").addEventListener("submit", login);
+    $("logoutButton").addEventListener("click", logout);
+    $("newsForm").addEventListener("submit", saveNews);
+    $("resetNewsButton").addEventListener("click", resetForm);
+
+    checkAdmin();
+  });
+})();
