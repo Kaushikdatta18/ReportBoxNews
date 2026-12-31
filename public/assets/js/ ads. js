@@ -3,9 +3,7 @@
 
   /*
    * REPORT BOX AD CONFIGURATION
-   *
-   * এখানে নিজের AdSense ও Monetag তথ্য বসাবে।
-   * আপাতত বিজ্ঞাপনগুলো বন্ধ থাকবে।
+   * AdSense ও Monetag বিজ্ঞাপন নিয়ন্ত্রণ
    */
 
   const AD_CONFIG = {
@@ -78,6 +76,7 @@
     }
   };
 
+  // Load Google AdSense library
   function loadAdSense() {
     if (!AD_CONFIG.adsense.enabled) return;
 
@@ -93,8 +92,7 @@
     const script = document.createElement("script");
 
     script.async = true;
-    script.src =
-      https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId};
+    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`;
 
     script.crossOrigin = "anonymous";
     script.dataset.adsenseScript = "true";
@@ -102,8 +100,12 @@
     document.head.appendChild(script);
   }
 
+  // Render AdSense advertisement
   function renderAdSense(container, config) {
-    if (!AD_CONFIG.adsense.enabled || !config.slotId) return;
+    if (!AD_CONFIG.adsense.enabled || !config.slotId) {
+      container.hidden = true;
+      return;
+    }
 
     const publisherId = AD_CONFIG.adsense.publisherId;
 
@@ -127,8 +129,10 @@
     }
   }
 
+  // Render Monetag advertisement
   function renderMonetag(container) {
     if (!AD_CONFIG.monetag.enabled || !AD_CONFIG.monetag.scriptUrl) {
+      container.hidden = true;
       return;
     }
 
@@ -140,10 +144,15 @@
     container.appendChild(script);
   }
 
+  // Initialize all advertisement placements
   function initializeAds() {
     loadAdSense();
 
-    document.querySelectorAll(".ad-slot[data-placement]").forEach((container) => {
+    const adSlots = document.querySelectorAll(
+      ".ad-slot[data-placement]"
+    );
+
+    adSlots.forEach((container) => {
       const placement = container.dataset.placement;
       const config = AD_CONFIG.placements[placement];
 
@@ -152,14 +161,23 @@
         return;
       }
 
+      container.hidden = false;
+
       if (config.provider === "adsense") {
         renderAdSense(container, config);
       } else if (config.provider === "monetag") {
         renderMonetag(container);
+      } else {
+        container.hidden = true;
       }
     });
   }
 
-  document.addEventListener("DOMContentLoaded", initializeAds);
+  // Start after HTML is loaded
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeAds);
+  } else {
+    initializeAds();
+  }
 
 })();
