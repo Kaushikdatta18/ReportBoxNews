@@ -1,21 +1,14 @@
-INSERT INTO categories (name)
-SELECT category_name
-FROM (
-    VALUES
-        ('Bangladesh'),
-        ('International'),
-        ('Politics'),
-        ('Economy'),
-        ('Technology'),
-        ('Crypto'),
-        ('Business'),
-        ('Sports'),
-        ('Entertainment'),
-        ('Education'),
-        ('Health')
-) AS category_list(category_name)
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM categories
-    WHERE LOWER(categories.name) = LOWER(category_name)
-);
+INSERT INTO public.categories (name, slug)
+VALUES
+('বাংলাদেশ', 'bangladesh'),
+('আন্তর্জাতিক', 'international'),
+('রাজনীতি', 'politics'),
+('অর্থনীতি', 'economy'),
+('ব্যবসা-বাণিজ্য', 'business'),
+('প্রযুক্তি', 'technology'),
+('ক্রিপ্টো', 'crypto'),
+('খেলাধুলা', 'sports'),
+('বিনোদন', 'entertainment'),
+('শিক্ষা', 'education'),
+('স্বাস্থ্য', 'health')
+ON CONFLICT (slug) DO NOTHING;
